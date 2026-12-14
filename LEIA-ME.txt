@@ -1,0 +1,66 @@
+W. Nutrition – diário do plano alimentar (versão instalável e offline)
+=====================================================================
+
+O que tem nesta pasta
+---------------------
+index.html             o app inteiro (diário, água, histórico, plano completo)
+manifest.webmanifest   nome, cores e ícone usados na instalação
+sw.js                  arquivo que permite usar o app sem internet
+icons/                 ícones do app (tela inicial e gaveta de apps)
+
+Não renomeie nem separe os arquivos: publique a pasta inteira.
+
+
+1) PUBLICAR NA INTERNET (grátis) – GitHub Pages, igual ao W.Fit
+---------------------------------------------------------------
+  1. No GitHub, crie um repositório público chamado "wnutrition".
+  2. Clique em "Add file" > "Upload files" e envie TODO o conteúdo da pasta
+     (index.html, manifest.webmanifest, sw.js, LEIA-ME.txt e a pasta icons). Clique em "Commit".
+  3. Vá em Settings > Pages > "Deploy from a branch" > branch "main" > pasta "/ (root)" > Save.
+  4. Em 1–2 minutos o app fica em https://SEU-USUARIO.github.io/wnutrition/
+
+
+2) INSTALAR NO ANDROID
+----------------------
+  1. Abra o link do app no Chrome do celular.
+  2. Toque no menu ⋮ > "Instalar app" (ou "Adicionar à tela inicial" > Instalar).
+  3. O W. Nutrition aparece na gaveta de apps, abre em tela cheia e funciona sem internet.
+  Dica: abra o app uma vez com internet logo após instalar, para ele guardar as fontes.
+
+
+3) COMO USAR
+------------
+  Hoje       • Cada refeição tem "Opções do plano" (almoço e jantar: "Montar o prato"),
+               "+ Alimento" (alimentos do plano, com quantidade) e "+ Outro" (fora do plano).
+             • O topo mostra calorias, proteína, carboidrato, gordura e água contra as metas.
+             • Marque "Dia de treino": a meta de água sobe 500 ml.
+             • "Regras do dia" conta o pão (máx. 2) e a sardinha em lata da semana (máx. 3x)
+               sozinho; o resto (sal, café, sono…) você marca.
+             • Use − e + no topo para registrar ou ver outros dias.
+  Água       • Copos de 200/250/300 ml, garrafa de 500 ml ou outra quantidade.
+             • Meta: 35 ml por kg (98 kg → 3,43 L), +500 ml no dia de treino.
+  Histórico  • Calendário dos últimos 12 meses: toque num dia para abrir o que comeu.
+             • Média de peso por semana e as dicas de ajuste do plano.
+  Plano      • O plano alimentar inteiro, com índice no topo.
+
+
+4) BACKUP – IMPORTANTE
+----------------------
+Os dados ficam SÓ no celular. Se limpar os dados do Chrome, desinstalar o app ou
+trocar de celular, eles somem.
+
+  • Aba Histórico > "Exportar backup": baixa um arquivo .json. Guarde no Google
+    Drive ou mande para você mesmo no WhatsApp. Faça isso a cada 1–2 semanas.
+  • Para restaurar: aba Histórico > "Importar backup" e escolha o arquivo.
+  • Também dá para "Copiar backup como texto" e depois "Colar backup em texto".
+
+
+5) ATUALIZAR O APP DEPOIS
+-------------------------
+  1. Substitua os arquivos alterados (normalmente só o index.html).
+  2. No arquivo sw.js, troque  const VERSAO = 'wnutrition-v1';  por 'wnutrition-v2' (e assim por diante).
+  3. Envie os arquivos novos para o GitHub.
+  4. Abra o app com internet: a versão nova carrega sozinha. Seus dados são mantidos.
+
+
+Este app segue um plano de orientação geral e não substitui nutricionista ou médico.
