@@ -17,8 +17,8 @@
 <style>
 /* VOICE: caderno de comida indie e calmo. IDEA: um diário de papel bege, ícones de traço fino, um só verde-sálvia de destaque e azul-água para a água.
    TYPE: Instrument Serif (títulos) + Outfit (texto, igual ao W.Fit). LAYOUT: mesma estrutura do W.Fit: cabeçalho, coluna de celular, 4 abas embaixo. */
-:root{color-scheme:light dark;--bg:light-dark(#efe7da,#1c1915);--card:light-dark(#f8f3ea,#25211c);--ink:light-dark(#2e2922,#efe7da);--mut:light-dark(#857a6b,#a99d8c);--line:light-dark(#e1d6c4,#39332b);--acc:light-dark(#66744f,#adbb92);--acc2:light-dark(#e9e0d0,#2f2a23);--sage:#a9b78f;--agua:light-dark(#6f8ea6,#93b2c9);--agua2:light-dark(#dde6ea,#26313a);--warn:light-dark(#a8694d,#d49a7c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#efe7da,#1c1915);--card:light-dark(#f8f3ea,#25211c);--ink:light-dark(#2e2922,#efe7da);--mut:light-dark(#857a6b,#a99d8c);--line:light-dark(#e1d6c4,#39332b);--acc:light-dark(#66744f,#adbb92);--acc2:light-dark(#e9e0d0,#2f2a23);--sage:#a9b78f;--agua:light-dark(#6f8ea6,#93b2c9);--agua2:light-dark(#dde6ea,#26313a);--warn:light-dark(#a8694d,#d49a7c)}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 h1,h2,h3,.big{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.08;margin:0}
@@ -288,7 +288,7 @@ function render(){
   if(view=='hoje')drawArt();
   if(view=='hist'){drawW();const h=app.querySelector('.heat');if(h)h.scrollLeft=h.scrollWidth}
 }
-const ring=(p,sz,w,col,inner)=>{const r=(sz-w)/2,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p||0));return `<div class="ring" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--acc2)" stroke-width="${w}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg><div class="in">${inner}</div></div>`};
+const ring=(p,sz,w,col,inner)=>{const r=(sz-w)/2,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p||0));return `<div class="ring" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--acc2)" stroke-width="${w}"/>${v>0?`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`:''}</svg><div class="in">${inner}</div></div>`};
 const bar=(v,[a,b],cls)=>{const w=Math.min(100,v/b*100);return `<div class="trk"><i class="${cls||(v>b*1.03?'over':v>=a?'ok':'')}" style="width:${w}%"></i></div>`};
 function vHoje(){
   const d=day(),t=tot(d),ag=aguaT(d),am=aguaMeta(d),pn_=paoN(d),lt=lataSemana(cur);
